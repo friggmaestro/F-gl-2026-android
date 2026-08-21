@@ -3,193 +3,469 @@
     android:id="@+id/widget_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:padding="6dp"
-    android:background="@android:color/transparent"
-    android:baselineAligned="false">
+    android:orientation="vertical"
+    android:paddingLeft="6dp"
+    android:paddingRight="6dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:background="@android:color/transparent">
 
-    <!-- Card 1: Degerby -> Svinö -->
+    <!-- ==================== SECTION 1 (NEAREST DEPARTURE ON TOP) ==================== -->
     <LinearLayout
-        android:id="@+id/card_1"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:id="@+id/section_1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginEnd="4dp"
-        android:background="@drawable/bg_widget_card"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:layout_marginBottom="4dp">
 
-        <!-- Header line: Title + Countdown -->
+        <!-- Column Header: Pill + Title -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:layout_marginBottom="4dp">
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_widget_header_bar"
+                android:layout_marginRight="6dp"
+                android:layout_marginEnd="6dp" />
 
             <TextView
-                android:id="@+id/tv_card1_title"
+                android:id="@+id/tv_sec1_header"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="DEGERBY → SVINÖ"
-                android:textColor="#E9D5FF"
-                android:textSize="10sp"
+                android:text="Från Degerby"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tv_card1_countdown"
+                android:id="@+id/tv_sec1_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_widget_badge"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="2dp"
                 android:text="om 12m"
-                android:textColor="#F3E8FF"
-                android:textSize="10sp"
+                android:textColor="#C084FC"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Time & Boat Route Row -->
-        <LinearLayout
+        <!-- Departure Card 1 -->
+        <RelativeLayout
+            android:id="@+id/card_1"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginTop="2dp">
+            android:background="@drawable/bg_widget_card">
 
-            <TextView
-                android:id="@+id/tv_card1_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="15:35"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+            <!-- Left Accent Vertical Stripe -->
+            <View
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/bg_widget_left_stripe" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="→ 35m →"
-                android:textColor="#A855F7"
-                android:textSize="10sp" />
+            <!-- Card Content -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingLeft="12dp"
+                android:paddingStart="12dp"
+                android:paddingRight="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/tv_card1_arr_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="16:10"
-                android:textColor="#D8B4FE"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                <!-- Top Badges Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="2dp">
 
-        <!-- Booking or Fuel Note -->
-        <TextView
-            android:id="@+id/tv_card1_booking"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_widget_pill"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="2dp"
-            android:text="Bokas senast 21:30"
-            android:textColor="#FDE047"
-            android:textSize="9sp"
-            android:visibility="gone" />
+                    <!-- NÄSTA Badge -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_widget_badge_next"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingTop="1dp"
+                        android:paddingBottom="1dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="● "
+                            android:textColor="#A855F7"
+                            android:textSize="8sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NÄSTA"
+                            android:textColor="#E9D5FF"
+                            android:textSize="8sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <!-- Booking / Fuel Badge -->
+                    <TextView
+                        android:id="@+id/tv_card1_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_widget_badge_booking"
+                        android:paddingLeft="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingTop="1dp"
+                        android:paddingBottom="1dp"
+                        android:text="BOKAS"
+                        android:textColor="#FDE047"
+                        android:textSize="8sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Main Time Row (Departure Time - Ship Line - Arrival Time) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Big Departure Time -->
+                    <TextView
+                        android:id="@+id/tv_card1_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="15:35"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <!-- Center Ship & Duration Line -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingLeft="4dp"
+                        android:paddingRight="4dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚢 35 min"
+                            android:textColor="#C084FC"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <!-- Route connection line -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="1dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="●"
+                                android:textColor="#E9D5FF"
+                                android:textSize="6sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1"
+                                android:background="#4C1D95" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="●"
+                                android:textColor="#E9D5FF"
+                                android:textSize="6sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Arrival Time -->
+                    <TextView
+                        android:id="@+id/tv_card1_arr_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="16:10"
+                        android:textColor="#9CA3AF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Warning Note Banner -->
+                <TextView
+                    android:id="@+id/tv_card1_booking_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_widget_note_warning"
+                    android:paddingLeft="6dp"
+                    android:paddingRight="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:text="Bokas senast 21:30"
+                    android:textColor="#FDE047"
+                    android:textSize="8sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </RelativeLayout>
     </LinearLayout>
 
-    <!-- Card 2: Svinö -> Degerby -->
+    <!-- ==================== SECTION 2 (SECOND DEPARTURE) ==================== -->
     <LinearLayout
-        android:id="@+id/card_2"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:id="@+id/section_2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginStart="4dp"
-        android:background="@drawable/bg_widget_card"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:layout_marginTop="2dp">
 
-        <!-- Header line: Title + Countdown -->
+        <!-- Column Header: Pill + Title -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:layout_marginBottom="4dp">
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_widget_header_bar"
+                android:layout_marginRight="6dp"
+                android:layout_marginEnd="6dp" />
 
             <TextView
-                android:id="@+id/tv_card2_title"
+                android:id="@+id/tv_sec2_header"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="SVINÖ → DEGERBY"
-                android:textColor="#E9D5FF"
-                android:textSize="10sp"
+                android:text="Från Svinö"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tv_card2_countdown"
+                android:id="@+id/tv_sec2_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_widget_badge"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="2dp"
                 android:text="om 45m"
-                android:textColor="#F3E8FF"
-                android:textSize="10sp"
+                android:textColor="#C084FC"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Time & Boat Route Row -->
-        <LinearLayout
+        <!-- Departure Card 2 -->
+        <RelativeLayout
+            android:id="@+id/card_2"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginTop="2dp">
+            android:background="@drawable/bg_widget_card">
 
-            <TextView
-                android:id="@+id/tv_card2_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="16:55"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+            <!-- Left Accent Vertical Stripe -->
+            <View
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/bg_widget_left_stripe" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="→ 35m →"
-                android:textColor="#A855F7"
-                android:textSize="10sp" />
+            <!-- Card Content -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingLeft="12dp"
+                android:paddingStart="12dp"
+                android:paddingRight="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/tv_card2_arr_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="17:30"
-                android:textColor="#D8B4FE"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                <!-- Top Badges Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="2dp">
 
-        <!-- Booking or Fuel Note -->
-        <TextView
-            android:id="@+id/tv_card2_booking"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_widget_pill"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="2dp"
-            android:text="Bokas senast 21:30"
-            android:textColor="#FDE047"
-            android:textSize="9sp"
-            android:visibility="gone" />
+                    <!-- NÄSTA Badge -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_widget_badge_next"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingTop="1dp"
+                        android:paddingBottom="1dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="● "
+                            android:textColor="#A855F7"
+                            android:textSize="8sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NÄSTA"
+                            android:textColor="#E9D5FF"
+                            android:textSize="8sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <!-- Booking / Fuel Badge -->
+                    <TextView
+                        android:id="@+id/tv_card2_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_widget_badge_booking"
+                        android:paddingLeft="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingTop="1dp"
+                        android:paddingBottom="1dp"
+                        android:text="BOKAS"
+                        android:textColor="#FDE047"
+                        android:textSize="8sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Main Time Row (Departure Time - Ship Line - Arrival Time) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Big Departure Time -->
+                    <TextView
+                        android:id="@+id/tv_card2_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="16:55"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <!-- Center Ship & Duration Line -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingLeft="4dp"
+                        android:paddingRight="4dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚢 35 min"
+                            android:textColor="#C084FC"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <!-- Route connection line -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="1dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="●"
+                                android:textColor="#E9D5FF"
+                                android:textSize="6sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1"
+                                android:background="#4C1D95" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="●"
+                                android:textColor="#E9D5FF"
+                                android:textSize="6sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Arrival Time -->
+                    <TextView
+                        android:id="@+id/tv_card2_arr_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="17:30"
+                        android:textColor="#9CA3AF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Warning Note Banner -->
+                <TextView
+                    android:id="@+id/tv_card2_booking_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_widget_note_warning"
+                    android:paddingLeft="6dp"
+                    android:paddingRight="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:text="Bokas senast 21:30"
+                    android:textColor="#FDE047"
+                    android:textSize="8sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </RelativeLayout>
     </LinearLayout>
 
 </LinearLayout>
