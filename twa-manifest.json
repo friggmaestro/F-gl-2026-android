@@ -1,0 +1,19 @@
+{
+  "packageId": "ax.foglo.tidtabell2026",
+  "host": "ais-pre-6liqr5jx3z24pgkyoon67i-12598926564.europe-west2.run.app",
+  "name": "Föglölinjen 2026",
+  "launcherName": "Föglölinjen",
+  "display": "standalone",
+  "themeColor": "#26163f",
+  "navigationColor": "#0f0a14",
+  "backgroundColor": "#0f0a14",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "/icon.svg",
+  "maskableIconUrl": "/icon-maskable.svg",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "alias": "foglo-key"
+  }
+}
