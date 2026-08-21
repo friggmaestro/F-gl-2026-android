@@ -40,6 +40,15 @@
       "purpose": "any"
     }
   ],
+  "screenshots": [
+    {
+      "src": "./screenshot.svg",
+      "sizes": "1080x1920",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "Tidtabell för Föglölinjen 2026 i realtid"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Nästa avgång",

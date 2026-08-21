@@ -2,7 +2,7 @@ import { TIMETABLE, EXCEPTIONS } from './timetableData';
 import { SeasonType } from '../types';
 
 // Helper to handle times past midnight (e.g. 00:05 becomes 24:05)
-const timeToMinutes = (t: string): number => {
+export const timeToMinutes = (t: string): number => {
   const [h, m] = t.split(':').map(Number);
   // Treat 00:xx - 03:xx as next day (24h+)
   return h < 4 ? (h + 24) * 60 + m : h * 60 + m;

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Föglölinjen</string>
+    <string name="widget_name">Föglölinjen Nästa Turer</string>
+    <string name="widget_description">Visar de 2 nästa avgångarna mellan Degerby och Svinö direkt på hemskärmen.</string>
+</resources>

@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { getCurrentSeason, getDeparturesForDate, getUpcomingDepartures, formatDatePretty, getOperationalDate } from './services/timeUtils';
+import { getCurrentSeason, getDeparturesForDate, getUpcomingDepartures, formatDatePretty, getOperationalDate, timeToMinutes } from './services/timeUtils';
 import { TIMETABLE, EXCEPTIONS } from './services/timetableData';
 import RouteColumn from './components/RouteColumn';
 import InstallModal from './components/InstallModal';
@@ -114,10 +114,9 @@ function App() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [cols, setCols] = useState(4);
   const [copied, setCopied] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
   
   const [overviewSeason, setOverviewSeason] = useState<SeasonType>(() => getCurrentSeason(new Date()).key);
-  
-  const [isWidgetMode] = useState(() => new URLSearchParams(window.location.search).get('view') === 'widget');
 
   // Determine which season should be visual based on tab
   const visualSeasonKey = useMemo(() => {
@@ -158,6 +157,21 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const checkInstalled = () => {
+      const isStandalone = 
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (window.navigator as any).standalone === true ||
+        document.referrer.includes('android-app://') ||
+        new URLSearchParams(window.location.search).get('app') === 'true';
+      setIsInstalled(isStandalone);
+    };
+    checkInstalled();
+    const mediaQuery = window.matchMedia('(display-mode: standalone)');
+    mediaQuery.addEventListener('change', checkInstalled);
+    return () => mediaQuery.removeEventListener('change', checkInstalled);
+  }, []);
+
+  useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
@@ -172,13 +186,31 @@ function App() {
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         setDeferredPrompt(null);
+        setIsInstalled(true);
       }
     } else {
       setShowInstall(true);
     }
   };
 
-  const handleShareClick = () => {
+  const handleShareClick = async () => {
+    const shareUrl = typeof window !== 'undefined' ? window.location.origin : '';
+    const shareData = {
+      title: 'Föglölinjen 2026',
+      text: 'Tidtabell för färjetrafiken mellan Svinö och Degerby (M/s Skarven). Ladda ner och öppna appen här:',
+      url: shareUrl || (typeof window !== 'undefined' ? window.location.href : ''),
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        if (!navigator.canShare || navigator.canShare(shareData)) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (err: any) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
     setShowShare(true);
   };
 
@@ -274,12 +306,12 @@ function App() {
         if (!a.data) return 1;
         if (!b.data) return -1;
         if (a.data.date.getTime() !== b.data.date.getTime()) return a.data.date.getTime() - b.data.date.getTime();
-        return a.data.time.localeCompare(b.data.time);
+        return timeToMinutes(a.data.time) - timeToMinutes(b.data.time);
     });
 
     return (
       <div className="animate-fade-in pb-2">
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${isWidgetMode ? 'gap-4' : 'gap-8 sm:gap-8 md:gap-12'}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-8 md:gap-12">
             {routes.map(route => (
                 <RouteColumn 
                     key={route.key}
@@ -450,17 +482,19 @@ function App() {
                     <div className="p-4 bg-white rounded-2xl shadow-inner border border-gray-100">
                         <img 
                             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.origin)}&color=26163f`} 
-                            alt="QR Code" 
+                            alt="QR Code för nedladdning av Föglölinjen" 
                             className="w-40 h-40 sm:w-48 sm:h-48"
                         />
                     </div>
                     <div className="w-full space-y-4">
-                        <p className="text-center text-sm text-gray-500 dark:text-gray-400 leading-relaxed px-2">Skanna koden för att öppna appen eller kopiera länken nedan.</p>
+                        <p className="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed px-2">
+                          Skanna QR-koden eller dela länken så att andra kan öppna och ladda ner tidtabellen direkt i mobilen.
+                        </p>
                         <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
-                            <span className="flex-1 text-xs text-gray-400 dark:text-gray-500 truncate font-mono">{window.location.origin}</span>
+                            <span className="flex-1 text-xs text-gray-500 dark:text-gray-400 truncate font-mono">{window.location.origin}</span>
                             <button onClick={copyUrl} className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${copied ? 'bg-green-500 text-white' : 'bg-brand-500 text-white hover:bg-brand-600'}`}>
                                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                                {copied ? 'Kopierat' : 'Kopiera'}
+                                {copied ? 'Kopierat' : 'Kopiera länk'}
                             </button>
                         </div>
                     </div>
@@ -542,13 +576,15 @@ function App() {
 
       <footer className="text-center px-4 pb-8 space-y-6 w-full max-w-4xl transition-all-colors duration-500">
          <div className="flex flex-wrap justify-center gap-4">
-             <button onClick={handleInstallClick} className="flex items-center gap-3 px-6 py-3 rounded-full bg-[#f8f7fb] dark:bg-[#231e2e] text-brand-900 dark:text-white text-sm font-bold shadow-[0_4px_20px_-4px_rgba(124,58,237,0.08)] hover:-translate-y-0.5 transition-all duration-300 border border-brand-100/50 dark:border-white/10 group">
-                <div className="bg-brand-100/50 dark:bg-brand-500/20 p-2 rounded-full group-hover:bg-brand-100 dark:group-hover:bg-brand-500/30 transition-colors"><Smartphone className="w-4 h-4 text-brand-600 dark:text-brand-300" /></div>
-                Installera appen
-             </button>
+             {!isInstalled && (
+               <button onClick={handleInstallClick} className="flex items-center gap-3 px-6 py-3 rounded-full bg-[#f8f7fb] dark:bg-[#231e2e] text-brand-900 dark:text-white text-sm font-bold shadow-[0_4px_20px_-4px_rgba(124,58,237,0.08)] hover:-translate-y-0.5 transition-all duration-300 border border-brand-100/50 dark:border-white/10 group">
+                  <div className="bg-brand-100/50 dark:bg-brand-500/20 p-2 rounded-full group-hover:bg-brand-100 dark:group-hover:bg-brand-500/30 transition-colors"><Smartphone className="w-4 h-4 text-brand-600 dark:text-brand-300" /></div>
+                  Installera appen
+               </button>
+             )}
              <button onClick={handleShareClick} className="flex items-center gap-3 px-6 py-3 rounded-full bg-[#f8f7fb] dark:bg-[#231e2e] text-brand-900 dark:text-white text-sm font-bold shadow-[0_4px_20px_-4px_rgba(124,58,237,0.08)] hover:-translate-y-0.5 transition-all duration-300 border border-brand-100/50 dark:border-white/10 group">
                  <div className="bg-brand-100/50 dark:bg-brand-500/20 p-2 rounded-full group-hover:bg-brand-100 dark:group-hover:bg-brand-500/30 transition-colors"><Share2 className="w-4 h-4 text-brand-600 dark:text-brand-300" /></div>
-                 Dela
+                 Dela appen
              </button>
          </div>
          <div className="pt-4 flex flex-col items-center gap-2">
