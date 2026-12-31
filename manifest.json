@@ -1,6 +1,6 @@
 {
-  "id": "foglolinjen-2026",
-  "name": "Föglölinjen 2026",
+  "id": "foglolinjen-2027",
+  "name": "Föglölinjen 2027",
   "short_name": "Föglölinjen",
   "start_url": "./",
   "scope": "./",
@@ -46,7 +46,7 @@
       "sizes": "1080x1920",
       "type": "image/svg+xml",
       "form_factor": "narrow",
-      "label": "Tidtabell för Föglölinjen 2026 i realtid"
+      "label": "Tidtabell för Föglölinjen 2027 i realtid"
     }
   ],
   "shortcuts": [

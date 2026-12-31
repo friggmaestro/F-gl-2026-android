@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { getCurrentSeason, getDeparturesForDate, getUpcomingDepartures, formatDatePretty, getOperationalDate, timeToMinutes } from './services/timeUtils';
 import { TIMETABLE, EXCEPTIONS } from './services/timetableData';
 import RouteColumn from './components/RouteColumn';
@@ -7,8 +7,8 @@ import InstallModal from './components/InstallModal';
 import { Calendar, Anchor, ChevronLeft, ChevronRight, WifiOff, Share2, X, MapPin, AlertTriangle, Droplets, Info, RotateCcw, Smartphone, Clock, LayoutGrid, Sparkles, Snowflake, Link as LinkIcon, QrCode, Sun, Wind, Copy, Check, ExternalLink, Phone, Download, CheckCircle2 } from 'lucide-react';
 import { SeasonType } from './types';
 
-// Registrera Service Worker för PWA-funktionalitet
-if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+// Registrera Service Worker för PWA-funktionalitet (ej i standalone Android-appen)
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && window.location.hostname !== 'appassets.androidplatform.net') {
   window.addEventListener('load', () => {
     // Vi använder en explicit relativ sökväg './sw.js' för att tvinga webbläsaren att stanna inom aktuell origin
     navigator.serviceWorker.register('./sw.js')
@@ -117,6 +117,7 @@ function App() {
   const [isInstalled, setIsInstalled] = useState(false);
   
   const [overviewSeason, setOverviewSeason] = useState<SeasonType>(() => getCurrentSeason(new Date()).key);
+  const dateInputRef = useRef<HTMLInputElement>(null);
 
   // Determine which season should be visual based on tab
   const visualSeasonKey = useMemo(() => {
@@ -162,6 +163,7 @@ function App() {
         window.matchMedia('(display-mode: standalone)').matches ||
         (window.navigator as any).standalone === true ||
         document.referrer.includes('android-app://') ||
+        window.location.hostname === 'appassets.androidplatform.net' ||
         new URLSearchParams(window.location.search).get('app') === 'true';
       setIsInstalled(isStandalone);
     };
@@ -196,7 +198,7 @@ function App() {
   const handleShareClick = async () => {
     const shareUrl = typeof window !== 'undefined' ? window.location.origin : '';
     const shareData = {
-      title: 'Föglölinjen 2026',
+      title: 'Föglölinjen 2027',
       text: 'Tidtabell för färjetrafiken mellan Svinö och Degerby (M/s Skarven). Ladda ner och öppna appen här:',
       url: shareUrl || (typeof window !== 'undefined' ? window.location.href : ''),
     };
@@ -228,40 +230,46 @@ function App() {
       if (date) {
         const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
         const exception = EXCEPTIONS[dateKey];
-        if (exception?.description?.includes('Söndagstrafik')) {
+        if (exception?.description?.toLowerCase().includes('söndagstrafik')) {
           isSundaySchedule = true;
         }
       }
-      
-      const isFuelTime = (time === '08:30' || time === '17:35');
-      if (isFuelTime) {
-          const isThursday = dayOfWeek === 4;
-          const isMondayHigh = (dayOfWeek === 1 && seasonKey === 'high');
-          
-          if (isThursday || isMondayHigh) {
-              const daysText = seasonKey === 'high' ? "Måndagar och Torsdagar" : "Torsdagar";
-              return { 
-                  type: 'fuel' as const, 
-                  message: `Bränsletur, ${daysText}. Begränsad kapacitet (max 20 passagerare).` 
-              };
+
+      // B) Bränsletur: endast Vinterturlista (low) på torsdagar kl. 08:20 (Svinö) / 17:30 (Degerby)
+      if (seasonKey === 'low' && !isSundaySchedule && dayOfWeek === 4 && (time === '08:20' || time === '17:30')) {
+          return {
+              type: 'fuel' as const,
+              message: "Bränsletur, Torsdagar (bokas senast mån kl. 12:00 hos Ålandstrafiken). Begränsad kapacitet (max 20 passagerare)."
+          };
+      }
+
+      // Julafton 24/12 specialturer
+      if (time === '22:25' || time === '23:00') {
+          return { type: 'booking' as const, message: "Beställningstur. Bokas senast 23/12 kl. 21:30." };
+      }
+
+      // 1) Beställningstur senast kl. 21:30 samma dag (gäller endast Vinterturlista, ej fredagar kl. 00:05 från Svinö)
+      if (seasonKey === 'low') {
+          if (time === '23:30') {
+              return { type: 'booking' as const, message: "Beställningstur. Bokas senast kl. 21:30 samma dag." };
+          }
+          if (time === '00:05') {
+              if (!isSundaySchedule && dayOfWeek === 5) {
+                  return null;
+              }
+              return { type: 'booking' as const, message: "Beställningstur. Bokas senast kl. 21:30 samma dag (gäller ej fredagar kl. 00:05 från Svinö)." };
           }
       }
 
-      if (time === '22:25' || time === '23:00') {
-        return { type: 'booking' as const, message: "Beställningstur. Bokas senast 23/12 kl. 21:30 (Jul) eller ordinarie regel." };
-      }
-      if (time === '23:25' || time === '00:05') {
-          return { type: 'booking' as const, message: "Beställningstur. Bokas senast kl. 21:30 samma kväll." };
-      }
-      
-      if (isSundaySchedule && (time === '06:30' || time === '07:10')) {
-          return { type: 'booking' as const, message: "Beställningstur. Bokas dagen före senast 21:30." };
+      // 2) Beställningstur dagen före senast kl. 21:30
+      if (isSundaySchedule && (time === '06:00' || time === '06:30' || time === '07:10')) {
+          return { type: 'booking' as const, message: "Beställningstur. Bokas dagen före senast kl. 21:30." };
       }
 
-      if (!isSundaySchedule && dayOfWeek === 6 && (time === '06:15' || time === '06:55')) {
-          return { type: 'booking' as const, message: "Beställningstur. Bokas dagen före senast 21:30." };
+      if (!isSundaySchedule && dayOfWeek === 6 && (time === '06:00' || time === '06:15' || time === '06:50' || (seasonKey === 'high' && time === '07:45'))) {
+          return { type: 'booking' as const, message: "Beställningstur. Bokas dagen före senast kl. 21:30." };
       }
-      
+
       return null;
   };
 
@@ -366,8 +374,31 @@ function App() {
         <div className="relative mb-8 z-10">
             <div className="flex items-center justify-between p-2 mx-auto max-w-sm bg-white dark:bg-[#231e2e] rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-black/5 dark:ring-white/10">
                 <button onClick={handlePrevDay} className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-accent-100 dark:hover:bg-accent-500/20 transition-all active:scale-90"><ChevronLeft className="w-5 h-5" /></button>
-                <div className="flex-1 relative flex flex-col items-center justify-center px-4 group cursor-pointer">
-                    <input type="date" value={dateInputValue} onChange={handleDateInput} className="absolute inset-0 w-full h-full opacity-0 custom-picker cursor-pointer z-20" />
+                <div
+                    className="flex-1 relative flex flex-col items-center justify-center px-4 group cursor-pointer"
+                    onClick={() => {
+                        try {
+                            dateInputRef.current?.showPicker?.();
+                        } catch {
+                            dateInputRef.current?.focus();
+                        }
+                    }}
+                >
+                    <input
+                        ref={dateInputRef}
+                        type="date"
+                        value={dateInputValue}
+                        onChange={handleDateInput}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            try {
+                                e.currentTarget.showPicker?.();
+                            } catch {
+                                // Fallback to native input behavior
+                            }
+                        }}
+                        className="absolute inset-0 w-full h-full opacity-0 custom-picker cursor-pointer z-20"
+                    />
                     <div className="pointer-events-none flex flex-col items-center">
                         <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-accent-600 dark:text-accent-400 mb-0.5 transition-all-colors duration-500">{isToday ? 'Idag' : weekdayName}</span>
                         <div className="flex items-center gap-2 text-brand-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
@@ -444,7 +475,7 @@ function App() {
                     <div className="flex items-center gap-2 mb-5 opacity-80"><div className="w-8 h-8 rounded-full bg-accent-50 dark:bg-accent-500/10 flex items-center justify-center text-accent-600 dark:text-accent-300 transition-all-colors duration-500"><MapPin className="w-4 h-4" /></div><h4 className="font-bold text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400">Från Degerby</h4></div>
                     <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">{degerbyDeps.map((t, idx) => {
                         let checkDay = group.dayOfWeek;
-                        if (group.title === 'Vardagar' && (t === '08:30' || t === '17:35')) checkDay = 4;
+                        if (group.title === 'Vardagar' && (t === '08:20' || t === '17:30')) checkDay = 4;
                         const status = getDepartureStatus(t, checkDay, overviewSeason);
                         return <WeekTimeSlot key={t} time={t} bookingMessage={status?.message || null} messageType={status?.type || 'booking'} index={idx} totalItems={degerbyDeps.length} cols={cols} />;
                     })}</div>
@@ -453,7 +484,7 @@ function App() {
                     <div className="flex items-center gap-2 mb-5 opacity-80"><div className="w-8 h-8 rounded-full bg-accent-50 dark:bg-accent-500/10 flex items-center justify-center text-accent-600 dark:text-accent-300 transition-all-colors duration-500"><Anchor className="w-4 h-4" /></div><h4 className="font-bold text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400">Från Svinö</h4></div>
                     <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">{svinoDeps.map((t, idx) => {
                          let checkDay = group.dayOfWeek;
-                         if (group.title === 'Vardagar' && (t === '08:30' || t === '17:35')) checkDay = 4;
+                         if (group.title === 'Vardagar' && (t === '08:20' || t === '17:30')) checkDay = 4;
                          const status = getDepartureStatus(t, checkDay, overviewSeason);
                          return <WeekTimeSlot key={t} time={t} bookingMessage={status?.message || null} messageType={status?.type || 'booking'} index={idx} totalItems={svinoDeps.length} cols={cols} />;
                     })}</div>
@@ -567,7 +598,7 @@ function App() {
           {activeTab === 'week' && renderWeek()}
         </div>
 
-        {isOffline && (
+        {isOffline && window.location.hostname !== 'appassets.androidplatform.net' && (
             <div className="absolute bottom-0 left-0 right-0 bg-brand-900/95 text-white py-3 px-4 text-center text-xs font-bold uppercase tracking-wide flex items-center justify-center gap-2 backdrop-blur-md animate-slide-up border-t border-white/10">
                 <WifiOff className="w-3.5 h-3.5" />Offline-läge
             </div>

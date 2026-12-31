@@ -4,7 +4,7 @@
   <!-- Header App Bar -->
   <rect width="1080" height="220" fill="#26163f" />
   <circle cx="120" cy="110" r="45" fill="#3b1d6e" />
-  <text x="200" y="125" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#ffffff">Föglölinjen 2026</text>
+  <text x="200" y="125" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#ffffff">Föglölinjen 2027</text>
   <text x="200" y="170" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="28" fill="#a78bfa">M/s Skarven • Svinö – Degerby</text>
   
   <!-- Main Next Departure Card -->

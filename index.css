@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Low Season Blue Accents */
+    --accent-50: 240, 249, 255;
+    --accent-100: 224, 242, 254;
+    --accent-200: 186, 230, 253;
+    --accent-300: 125, 211, 252;
+    --accent-400: 56, 189, 248;
+    --accent-500: 14, 165, 233;
+    --accent-600: 2, 132, 199;
+    --accent-700: 3, 105, 161;
+}
+
+.theme-high {
+    /* High Season Red (Rose) Accents */
+    --accent-50: 255, 241, 242;
+    --accent-100: 255, 228, 230;
+    --accent-200: 254, 205, 211;
+    --accent-300: 253, 164, 175;
+    --accent-400: 251, 113, 133;
+    --accent-500: 244, 63, 94;
+    --accent-600: 225, 29, 72;
+    --accent-700: 190, 18, 60;
+}
+
+body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-all-colors,
+button, nav, main, span, div, h1, h2, h3, h4 {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 500ms;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+input[type="date"].custom-picker::-webkit-calendar-picker-indicator {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    width: auto; height: auto; color: transparent; background: transparent; cursor: pointer;
+}

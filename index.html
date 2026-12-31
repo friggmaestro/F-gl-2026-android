@@ -1,147 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Föglölinjen 2026</title>
-    <meta name="description" content="Tidtabell för Föglölinjen 2026">
+    <title>Föglölinjen 2027</title>
+    <meta name="description" content="Tidtabell för Föglölinjen 2027">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#26163f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="Föglölinjen">
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/icon.svg">
-    
-    <!-- Service Worker Registration for PWA / PWABuilder -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('/sw.js', { scope: '/' })
-            .then(function(reg) { console.log('SW registrerad:', reg.scope); })
-            .catch(function(err) { console.error('SW misslyckades:', err); });
-        });
-      }
-    </script>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'media', 
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Manrope', 'sans-serif'],
-              display: ['Playfair Display', 'serif'],
-            },
-            colors: {
-              brand: {
-                50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
-                400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
-                800: '#5b21b6', 900: '#26163f', 950: '#180d2b',
-              },
-              accent: {
-                50: 'rgba(var(--accent-50), <alpha-value>)',
-                100: 'rgba(var(--accent-100), <alpha-value>)',
-                200: 'rgba(var(--accent-200), <alpha-value>)',
-                300: 'rgba(var(--accent-300), <alpha-value>)',
-                400: 'rgba(var(--accent-400), <alpha-value>)',
-                500: 'rgba(var(--accent-500), <alpha-value>)',
-                600: 'rgba(var(--accent-600), <alpha-value>)',
-                700: 'rgba(var(--accent-700), <alpha-value>)',
-              }
-            },
-            boxShadow: {
-              'soft': '0 4px 20px -2px rgba(38, 22, 63, 0.08)',
-              'glow': '0 0 15px rgba(var(--accent-400), 0.5)',
-            }
-          }
-        }
-      }
-    </script>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            /* Low Season Blue Accents */
-            --accent-50: 240, 249, 255;
-            --accent-100: 224, 242, 254;
-            --accent-200: 186, 230, 253;
-            --accent-300: 125, 211, 252;
-            --accent-400: 56, 189, 248;
-            --accent-500: 14, 165, 233;
-            --accent-600: 2, 132, 199;
-            --accent-700: 3, 105, 161;
-        }
-
-        .theme-high {
-            /* High Season Red (Rose) Accents */
-            --accent-50: 255, 241, 242;
-            --accent-100: 255, 228, 230;
-            --accent-200: 254, 205, 211;
-            --accent-300: 253, 164, 175;
-            --accent-400: 251, 113, 133;
-            --accent-500: 244, 63, 94;
-            --accent-600: 225, 29, 72;
-            --accent-700: 190, 18, 60;
-        }
-
-        body { 
-            font-family: 'Manrope', sans-serif; 
-            -webkit-font-smoothing: antialiased; 
-            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .transition-all-colors,
-        button, nav, main, span, div, h1, h2, h3, h4 {
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, transform;
-            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-            transition-duration: 500ms;
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        @keyframes fade-in { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-        .animate-fade-in { animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        
-        @keyframes slide-up { 
-            from { transform: translateY(100%); } 
-            to { transform: translateY(0); } 
-        }
-        .animate-slide-up { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        
-        input[type="date"].custom-picker::-webkit-calendar-picker-indicator {
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            width: auto; height: auto; color: transparent; background: transparent; cursor: pointer;
-        }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
-  }
-}
-</script>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon.svg">
 </head>
 <body class="bg-[#f8f9fc] dark:bg-[#120e1a] text-gray-900 dark:text-gray-100 transition-colors duration-200">
     <div id="root"></div>
-    <!-- Vi använder en relativ sökväg här för att undvika origin-match-problem -->
     <script type="module" src="./index.tsx"></script>
 </body>
 </html>

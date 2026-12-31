@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <rect width="1080" height="1920" fill="#0f0a14" />
+  
+  <!-- Header App Bar -->
+  <rect width="1080" height="220" fill="#26163f" />
+  <circle cx="120" cy="110" r="45" fill="#3b1d6e" />
+  <text x="200" y="125" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#ffffff">Föglölinjen 2027</text>
+  <text x="200" y="170" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="28" fill="#a78bfa">M/s Skarven • Svinö – Degerby</text>
+  
+  <!-- Main Next Departure Card -->
+  <rect x="60" y="280" width="960" height="420" rx="36" fill="#1e1a26" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2" />
+  <text x="120" y="360" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="32" fill="#38bdf8">NÄSTA AVGÅNG FRÅN SVINÖ</text>
+  <text x="120" y="490" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="110" fill="#ffffff">14:15</text>
+  <text x="460" y="480" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="34" fill="#a78bfa">om 24 minuter</text>
+  <rect x="120" y="550" width="380" height="70" rx="20" fill="#0ea5e9" fill-opacity="0.2" />
+  <text x="160" y="596" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" fill="#38bdf8">Ankomst Degerby ~14:45</text>
+  
+  <!-- Route Columns Container -->
+  <rect x="60" y="740" width="460" height="900" rx="36" fill="#1c1626" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" />
+  <text x="110" y="820" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="36" fill="#ffffff">Från Svinö</text>
+  
+  <!-- Times Svinö -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700">
+    <rect x="100" y="860" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="140" y="910" fill="#a78bfa">06:00</text>
+    <rect x="100" y="950" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="140" y="1000" fill="#a78bfa">07:15</text>
+    <rect x="100" y="1040" width="380" height="70" rx="18" fill="#0ea5e9" fill-opacity="0.3" stroke="#0ea5e9" stroke-width="2" />
+    <text x="140" y="1090" fill="#ffffff">14:15</text>
+    <rect x="100" y="1130" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="140" y="1180" fill="#a78bfa">16:00</text>
+    <rect x="100" y="1220" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="140" y="1270" fill="#a78bfa">17:35</text>
+    <rect x="100" y="1310" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="140" y="1360" fill="#a78bfa">19:00</text>
+  </g>
+  
+  <!-- Route Columns Degerby -->
+  <rect x="560" y="740" width="460" height="900" rx="36" fill="#1c1626" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" />
+  <text x="610" y="820" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="36" fill="#ffffff">Från Degerby</text>
+  
+  <!-- Times Degerby -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700">
+    <rect x="600" y="860" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="910" fill="#a78bfa">06:35</text>
+    <rect x="600" y="950" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="1000" fill="#a78bfa">07:50</text>
+    <rect x="600" y="1040" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="1090" fill="#a78bfa">15:00</text>
+    <rect x="600" y="1130" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="1180" fill="#a78bfa">16:40</text>
+    <rect x="600" y="1220" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="1270" fill="#a78bfa">18:15</text>
+    <rect x="600" y="1310" width="380" height="70" rx="18" fill="#2a2435" />
+    <text x="640" y="1360" fill="#a78bfa">19:40</text>
+  </g>
+
+  <!-- Bottom Navigation -->
+  <rect y="1740" width="1080" height="180" fill="#171221" />
+  <circle cx="270" cy="1810" r="30" fill="#8b5cf6" />
+  <text x="270" y="1875" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="24" fill="#ffffff">Nästa</text>
+  
+  <circle cx="540" cy="1810" r="26" fill="#2c2438" />
+  <text x="540" y="1875" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="24" fill="#8b80a4">Idag</text>
+  
+  <circle cx="810" cy="1810" r="26" fill="#2c2438" />
+  <text x="810" y="1875" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="24" fill="#8b80a4">Vecka</text>
+</svg>

@@ -68,5 +68,5 @@
 
   <!-- Badge Text -->
   <text x="256" y="445" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="34" fill="#ffffff" letter-spacing="4">FÖGLÖLINJEN</text>
-  <text x="256" y="475" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="16" fill="#a78bfa" letter-spacing="6">2026 • ÅLAND</text>
+  <text x="256" y="475" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="16" fill="#a78bfa" letter-spacing="6">2027 • ÅLAND</text>
 </svg>
