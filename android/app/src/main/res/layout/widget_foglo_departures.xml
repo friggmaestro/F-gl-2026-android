@@ -29,7 +29,7 @@
             android:paddingRight="4dp"
             android:layout_marginBottom="4dp">
 
-            <View
+            <ImageView
                 android:layout_width="4dp"
                 android:layout_height="14dp"
                 android:background="@drawable/bg_widget_header_bar"
@@ -50,7 +50,7 @@
                 android:id="@+id/tv_sec1_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="om 12m"
+                android:text="--"
                 android:textColor="#C084FC"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
             android:background="@drawable/bg_widget_card">
 
             <!-- Left Accent Vertical Stripe -->
-            <View
+            <ImageView
                 android:layout_width="5dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentLeft="true"
@@ -121,7 +121,7 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:layout_width="0dp"
                         android:layout_height="1dp"
                         android:layout_weight="1" />
@@ -155,7 +155,7 @@
                         android:id="@+id/tv_card1_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="15:35"
+                        android:text="--:--"
                         android:textColor="#FFFFFF"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -173,7 +173,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🚢 35 min"
+                            android:text="🚢 30 min"
                             android:textColor="#C084FC"
                             android:textSize="9sp"
                             android:textStyle="bold" />
@@ -193,7 +193,7 @@
                                 android:textColor="#E9D5FF"
                                 android:textSize="6sp" />
 
-                            <View
+                            <ImageView
                                 android:layout_width="0dp"
                                 android:layout_height="1dp"
                                 android:layout_weight="1"
@@ -213,7 +213,7 @@
                         android:id="@+id/tv_card1_arr_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="16:10"
+                        android:text="--:--"
                         android:textColor="#9CA3AF"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -230,7 +230,7 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:layout_marginTop="2dp"
-                    android:text="Bokas senast 21:30"
+                    android:text=""
                     android:textColor="#FDE047"
                     android:textSize="8sp"
                     android:visibility="gone" />
@@ -258,7 +258,7 @@
             android:paddingRight="4dp"
             android:layout_marginBottom="4dp">
 
-            <View
+            <ImageView
                 android:layout_width="4dp"
                 android:layout_height="14dp"
                 android:background="@drawable/bg_widget_header_bar"
@@ -279,7 +279,7 @@
                 android:id="@+id/tv_sec2_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="om 45m"
+                android:text="--"
                 android:textColor="#C084FC"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -294,7 +294,7 @@
             android:background="@drawable/bg_widget_card">
 
             <!-- Left Accent Vertical Stripe -->
-            <View
+            <ImageView
                 android:layout_width="5dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentLeft="true"
@@ -350,7 +350,7 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:layout_width="0dp"
                         android:layout_height="1dp"
                         android:layout_weight="1" />
@@ -384,7 +384,7 @@
                         android:id="@+id/tv_card2_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="16:55"
+                        android:text="--:--"
                         android:textColor="#FFFFFF"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -402,7 +402,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🚢 35 min"
+                            android:text="🚢 30 min"
                             android:textColor="#C084FC"
                             android:textSize="9sp"
                             android:textStyle="bold" />
@@ -422,7 +422,7 @@
                                 android:textColor="#E9D5FF"
                                 android:textSize="6sp" />
 
-                            <View
+                            <ImageView
                                 android:layout_width="0dp"
                                 android:layout_height="1dp"
                                 android:layout_weight="1"
@@ -442,7 +442,7 @@
                         android:id="@+id/tv_card2_arr_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="17:30"
+                        android:text="--:--"
                         android:textColor="#9CA3AF"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -459,7 +459,7 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:layout_marginTop="2dp"
-                    android:text="Bokas senast 21:30"
+                    android:text=""
                     android:textColor="#FDE047"
                     android:textSize="8sp"
                     android:visibility="gone" />
@@ -467,5 +467,17 @@
             </LinearLayout>
         </RelativeLayout>
     </LinearLayout>
+
+    <!-- Fallback / Error Message -->
+    <TextView
+        android:id="@+id/tv_error_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="Inga turer hittades"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
 
 </LinearLayout>

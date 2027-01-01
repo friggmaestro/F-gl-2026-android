@@ -131,7 +131,7 @@ const DepartureCard: React.FC<DepartureCardProps> = ({
                  <div className="flex items-center gap-0.5 sm:gap-1 mb-1 whitespace-nowrap">
                     <Ship className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${isNext ? 'text-accent-500' : 'text-gray-400 dark:text-gray-500'}`} />
                     <span className="text-[7px] sm:text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
-                      {isDetailed ? "35 Minuter" : "35m"}
+                      {isDetailed ? "30 Minuter" : "30m"}
                     </span>
                  </div>
                  <div className="relative w-full flex items-center">

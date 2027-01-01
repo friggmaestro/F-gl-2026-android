@@ -197,7 +197,7 @@ object TimetableCalculator {
         val parts = depTime.split(":")
         val h = parts[0].toInt()
         val m = parts[1].toInt()
-        var totalMin = h * 60 + m + 35
+        var totalMin = h * 60 + m + 30
         if (totalMin >= 1440) totalMin -= 1440
         val arrH = totalMin / 60
         val arrM = totalMin % 60
